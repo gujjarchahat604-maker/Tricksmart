@@ -4,8 +4,10 @@
 
 [build.environment]
   NODE_VERSION = "22"
-  # These two are public by design and appear in the browser bundle.
-  SECRETS_SCAN_OMIT_KEYS = "SUPABASE_URL,SUPABASE_ANON_KEY"
+  # Not secrets, so the secret scan skips them. Never add real keys or tokens here.
+  # - SUPABASE_URL, SUPABASE_ANON_KEY: public by design, appear in the browser bundle.
+  # - AI_MODEL, AI_PROVIDER, IG_API_VERSION: plain settings whose default values are in this repo.
+  SECRETS_SCAN_OMIT_KEYS = "SUPABASE_URL,SUPABASE_ANON_KEY,AI_MODEL,AI_PROVIDER,IG_API_VERSION"
 
 [functions]
   directory = "netlify/functions"
